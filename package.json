@@ -1,5 +1,5 @@
 {
-	"name": "site-to-md",
+	"name": "element-to-md",
 	"type": "module",
 	"version": "0.1.0",
 	"devDependencies": {

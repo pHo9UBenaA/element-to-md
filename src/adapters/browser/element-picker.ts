@@ -2,7 +2,7 @@ import type { ElementPickerPort, PickerError } from '../../ports/element-picker'
 import type { Result } from '../../shared/result';
 import { failure, success } from '../../shared/result';
 
-const OVERLAY_ID = '__site-to-md-overlay__';
+const OVERLAY_ID = '__element-to-md-overlay__';
 const OVERLAY_Z_INDEX = '2147483647';
 
 const createOverlay = (): HTMLDivElement => {
