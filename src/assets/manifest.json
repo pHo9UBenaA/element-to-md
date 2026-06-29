@@ -1,0 +1,32 @@
+{
+	"manifest_version": 3,
+	"name": "Site to Markdown",
+	"short_name": "SiteToMD",
+	"version": "0.1.0",
+	"description": "Select any element on a page and copy it as Markdown",
+	"action": {
+		"default_icon": {
+			"16": "icon-16.png",
+			"32": "icon-32.png"
+		}
+	},
+	"icons": {
+		"16": "icon-16.png",
+		"32": "icon-32.png",
+		"48": "icon-48.png",
+		"128": "icon-128.png"
+	},
+	"background": {
+		"service_worker": "background.js"
+	},
+	"permissions": ["activeTab", "scripting"],
+	"commands": {
+		"_execute_action": {
+			"suggested_key": {
+				"default": "Alt+Shift+S",
+				"mac": "Alt+Shift+S"
+			},
+			"description": "Select element and copy as Markdown"
+		}
+	}
+}

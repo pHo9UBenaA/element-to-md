@@ -1,0 +1,49 @@
+packages:
+  - .
+
+allowBuilds:
+  esbuild: true
+
+catalog:
+  '@biomejs/biome': 2.4.15
+  '@commitlint/cli': 21.0.1
+  '@commitlint/config-conventional': 21.0.1
+  '@secretlint/secretlint-rule-preset-recommend': 13.0.2
+  '@types/chrome': 0.1.42
+  '@types/node': 25.9.1
+  '@types/turndown': 5.0.6
+  '@typescript/native-preview': 7.0.0-dev.20260603.1
+  '@vitest/coverage-v8': 4.1.7
+  esbuild: 0.28.0
+  secretlint: 13.0.2
+  turndown: 7.2.4
+  turndown-plugin-gfm: 1.0.2
+  typescript: 6.0.3
+  vitest: 4.1.7
+
+catalogMode: strict
+
+cleanupUnusedCatalogs: true
+
+engineStrict: true
+
+linkWorkspacePackages: true
+
+minimumReleaseAge: 10080
+
+minimumReleaseAgeExclude:
+  - typescript
+  - '@typescript/native-preview'
+  - '@typescript/native-preview-*'
+
+packageManagerStrictVersion: true
+
+preferWorkspacePackages: true
+
+resolutionMode: time-based
+
+savePrefix: ''
+
+strictDepBuilds: true
+
+strictPeerDependencies: true

@@ -1,0 +1,35 @@
+{
+	"name": "site-to-md",
+	"type": "module",
+	"version": "0.1.0",
+	"devDependencies": {
+		"@biomejs/biome": "catalog:",
+		"@commitlint/cli": "catalog:",
+		"@commitlint/config-conventional": "catalog:",
+		"@secretlint/secretlint-rule-preset-recommend": "catalog:",
+		"@types/chrome": "catalog:",
+		"@types/node": "catalog:",
+		"@types/turndown": "catalog:",
+		"@typescript/native-preview": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
+		"esbuild": "catalog:",
+		"secretlint": "catalog:",
+		"turndown": "catalog:",
+		"turndown-plugin-gfm": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	},
+	"scripts": {
+		"build": "node --experimental-strip-types ./build.ts",
+		"zip": "pnpm run build --minify; zip -vr dist.zip dist -x \"*.DS_Store\"",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage",
+		"ci": "biome ci . --error-on-warnings",
+		"format": "biome format --write .",
+		"lint": "biome lint --write . --error-on-warnings",
+		"check": "biome check --write .",
+		"typecheck": "tsgo",
+		"typecheck:tsc": "tsc --noEmit"
+	},
+	"license": "MIT"
+}

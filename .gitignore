@@ -1,0 +1,27 @@
+# Logs
+*.log
+.pnpm-debug.log*
+
+# Coverage
+coverage
+*.lcov
+
+# Dependency directories
+node_modules/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# dotenv environment variable files
+.env
+.env.local
+
+# Build output
+dist/
+*.zip
+
+# pnpm
+.pnpm-store/
+
+# macOS
+.DS_Store
