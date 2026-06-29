@@ -35,19 +35,6 @@ t-wadaのcanon-tdd (`docs/canon-tdd.md`) に従う。
 4. REFACTOR: 挙動を変えずに内部構造を改善
 5. 繰り返し
 
-## コミット
-
-Conventional Commits。commitlintで `.githooks/commit-msg` が検証する。
-
-```
-feat:     新機能
-fix:      バグ修正
-refactor: 挙動を変えない内部改善
-test:     テスト追加 (既存コードへの後付けテスト。TDDのRED/GREENはfeat/fix)
-docs:     ドキュメント
-chore:    ビルド・ツール設定
-```
-
 ## スタイル
 
 - Biome: tab indent, single quote, trailing comma (es5), semicolons
