@@ -1,4 +1,6 @@
-export type Result<T, E> = { ok: true; data: T } | { ok: false; error: E };
+export type Result<T, E> =
+	| { readonly ok: true; readonly data: T }
+	| { readonly ok: false; readonly error: E };
 
 export const success = <T, E = never>(data: T): Result<T, E> => ({
 	ok: true,

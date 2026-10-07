@@ -1,5 +1,5 @@
 import { copyFile, mkdir, readdir, rm } from 'node:fs/promises';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
 	type BuildOptions,
@@ -22,34 +22,27 @@ const SRC_PATH = join(__dirname, SRC_DIR_NAME);
 const DIST_PATH = join(__dirname, DIST_DIR_NAME);
 const ASSETS_PATH = join(SRC_PATH, ASSETS_DIR_NAME);
 
-const collectFiles = async (dir: string): Promise<string[]> => {
-	const entries = await readdir(dir, { withFileTypes: true });
-	const files = await Promise.all(
+const copyDirectory = async (sourceDir: string, destinationDir: string): Promise<void> => {
+	const entries = await readdir(sourceDir, { withFileTypes: true });
+	await mkdir(destinationDir, { recursive: true });
+	await Promise.all(
 		entries.map(async (entry) => {
-			const fullPath = join(dir, entry.name);
-			return entry.isDirectory() ? collectFiles(fullPath) : [fullPath];
+			const sourcePath = join(sourceDir, entry.name);
+			const destinationPath = join(destinationDir, entry.name);
+			if (entry.isDirectory()) {
+				await copyDirectory(sourcePath, destinationPath);
+				return;
+			}
+			await copyFile(sourcePath, destinationPath);
 		})
 	);
-	return files.flat();
 };
 
 const clearDist = async () => {
 	await rm(DIST_PATH, { recursive: true, force: true });
 };
 
-const copyStaticFiles = async () => {
-	const files = await collectFiles(ASSETS_PATH);
-	await Promise.all(
-		files.map(async (file) => {
-			const relativePath = relative(ASSETS_PATH, file);
-			const destPath = join(DIST_PATH, relativePath);
-			await mkdir(dirname(destPath), { recursive: true });
-			await copyFile(file, destPath);
-		})
-	);
-};
-
-const buildOptions = (minify: boolean): BuildOptions => ({
+const createBuildOptions = (minify: boolean): BuildOptions => ({
 	entryPoints: ENTRYPOINTS.map((entry) => join(SRC_PATH, entry)),
 	bundle: true,
 	minify,
@@ -65,18 +58,18 @@ const run = async (minify: boolean, watch: boolean) => {
 	await clearDist();
 
 	process.stdout.write('Copying static files...\n');
-	await copyStaticFiles();
+	await copyDirectory(ASSETS_PATH, DIST_PATH);
 
 	if (watch) {
 		process.stdout.write('Starting watch build...\n');
-		const ctx = await esbuildContext(buildOptions(minify));
-		await ctx.watch();
+		const buildContext = await esbuildContext(createBuildOptions(minify));
+		await buildContext.watch();
 		process.stdout.write('Watching for changes. Press Ctrl+C to stop.\n');
 		return;
 	}
 
 	process.stdout.write('Building...\n');
-	await esbuild(buildOptions(minify));
+	await esbuild(createBuildOptions(minify));
 };
 
 const args = process.argv.slice(2);

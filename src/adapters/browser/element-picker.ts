@@ -48,8 +48,8 @@ export const createBrowserElementPicker = (): ElementPickerPort => ({
 			};
 
 			const onMouseOver = (event: MouseEvent): void => {
-				const target = event.target as Element;
-				if (target === overlay) return;
+				const target = event.target;
+				if (!(target instanceof Element) || target === overlay) return;
 				currentTarget = target;
 				positionOverlay(overlay, target.getBoundingClientRect());
 			};

@@ -92,10 +92,10 @@ describe('convertHtmlToMarkdown', () => {
 			const html =
 				'<table><thead><tr><th>Name</th><th>Age</th></tr></thead><tbody><tr><td>Alice</td><td>30</td></tr></tbody></table>';
 
-			const result = convertHtmlToMarkdown(html);
+			const markdown = convertHtmlToMarkdown(html);
 
-			expect(result).toContain('| Name | Age |');
-			expect(result).toContain('| Alice | 30 |');
+			expect(markdown).toContain('| Name | Age |');
+			expect(markdown).toContain('| Alice | 30 |');
 		});
 
 		it('converts strikethrough', () => {
@@ -117,12 +117,12 @@ describe('convertHtmlToMarkdown', () => {
 		it('converts mixed content with heading, paragraph, and list', () => {
 			const html = '<h2>Title</h2><p>Some text.</p><ul><li>Item A</li><li>Item B</li></ul>';
 
-			const result = convertHtmlToMarkdown(html);
+			const markdown = convertHtmlToMarkdown(html);
 
-			expect(result).toContain('## Title');
-			expect(result).toContain('Some text.');
-			expect(result).toContain('-   Item A');
-			expect(result).toContain('-   Item B');
+			expect(markdown).toContain('## Title');
+			expect(markdown).toContain('Some text.');
+			expect(markdown).toContain('-   Item A');
+			expect(markdown).toContain('-   Item B');
 		});
 	});
 });

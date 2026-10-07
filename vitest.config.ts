@@ -5,9 +5,12 @@ import { defineConfig } from 'vitest/config';
 const getSetupFiles = (dir: string): string[] => {
 	try {
 		const entries = readdirSync(dir, { withFileTypes: true });
-		return entries
-			.filter((entry) => entry.isFile() && entry.name.endsWith('.ts'))
-			.map((entry) => join(dir, entry.name));
+		const setupFiles: string[] = [];
+		for (const entry of entries) {
+			if (!entry.isFile() || !entry.name.endsWith('.ts')) continue;
+			setupFiles.push(join(dir, entry.name));
+		}
+		return setupFiles;
 	} catch {
 		return [];
 	}

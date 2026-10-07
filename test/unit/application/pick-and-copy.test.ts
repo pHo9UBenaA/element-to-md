@@ -10,7 +10,7 @@ describe('pickAndCopy', () => {
 
 		const result = await pickAndCopy(deps);
 
-		expect(result.ok).toBe(true);
+		expect(result).toEqual({ ok: true, data: undefined });
 		expect(mocks.writeText).toHaveBeenCalledWith('# Hello');
 	});
 
@@ -23,10 +23,10 @@ describe('pickAndCopy', () => {
 
 		const result = await pickAndCopy(deps);
 
-		expect(result.ok).toBe(false);
-		if (!result.ok) {
-			expect(result.error.type).toBe('cancelled');
-		}
+		expect(result).toEqual({
+			ok: false,
+			error: { type: 'cancelled', message: 'User pressed Escape' },
+		});
 		expect(mocks.writeText).not.toHaveBeenCalled();
 	});
 
@@ -39,10 +39,11 @@ describe('pickAndCopy', () => {
 
 		const result = await pickAndCopy(deps);
 
-		expect(result.ok).toBe(false);
-		if (!result.ok) {
-			expect(result.error.type).toBe('picker-failed');
-		}
+		expect(result).toEqual({
+			ok: false,
+			error: { type: 'picker-failed', message: 'Cannot access page' },
+		});
+		expect(mocks.writeText).not.toHaveBeenCalled();
 	});
 
 	it('returns failure when clipboard write fails', async () => {
@@ -55,9 +56,9 @@ describe('pickAndCopy', () => {
 
 		const result = await pickAndCopy(deps);
 
-		expect(result.ok).toBe(false);
-		if (!result.ok) {
-			expect(result.error.type).toBe('clipboard-write-failed');
-		}
+		expect(result).toEqual({
+			ok: false,
+			error: { type: 'clipboard-write-failed', message: 'Permission denied' },
+		});
 	});
 });
