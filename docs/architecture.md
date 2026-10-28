@@ -37,6 +37,18 @@ manifest.jsonの`content_scripts`で静的にinjectせず、アイコンクリ�
 - Chrome Web Store審査で`<all_urls>`は厳しく見られる傾向がある
 - ユーザーが明示的にアイコンをクリックした時だけ動作するのが適切
 
+## content scriptの重複起動防止
+
+同一ページの選択・コピー処理は同時に1つだけ実行する。content scriptのisolated world内の`window.__elementToMdRunning`で実行状態を共有し、`finally`で解除する。
+
+### Why
+
+- アイコンを連打するとcontent scriptが再注入され、選択イベントが重複登録される
+- モジュール内の変数では再注入をまたいで実行状態を共有できない
+- backgroundではなくページ側に状態を置くことで、タブごとに独立して動作し、ページ遷移時にも自然にリセットされる
+- 選択完了・キャンセル・失敗後は再起動を許可し、実行中のクリックは予約せず無視する
+- `finally`により予期しない例外でもフラグを解除し、再試行を妨げない
+
 ## element pickerのPort化
 
 element pickerはDOMに強く依存するが、Port (interface) として切り出す。

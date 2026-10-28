@@ -39,15 +39,23 @@ const showToast = (message: string, kind: 'success' | 'error'): void => {
 };
 
 const run = async (): Promise<void> => {
-	const result = await pickAndCopy({
-		elementPickerPort: createBrowserElementPicker(),
-		clipboardPort: createBrowserClipboard(),
-	});
+	const pageState = window as Window & { __elementToMdRunning?: boolean };
+	if (pageState.__elementToMdRunning) return;
+	pageState.__elementToMdRunning = true;
 
-	if (result.ok) {
-		showToast('Copied as Markdown', 'success');
-	} else if (result.error.type !== 'cancelled') {
-		showToast(`Failed: ${result.error.message}`, 'error');
+	try {
+		const result = await pickAndCopy({
+			elementPickerPort: createBrowserElementPicker(),
+			clipboardPort: createBrowserClipboard(),
+		});
+
+		if (result.ok) {
+			showToast('Copied as Markdown', 'success');
+		} else if (result.error.type !== 'cancelled') {
+			showToast(`Failed: ${result.error.message}`, 'error');
+		}
+	} finally {
+		pageState.__elementToMdRunning = false;
 	}
 };
 
